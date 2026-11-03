@@ -4,36 +4,37 @@ import java.net.*;
 public class ServerClass {
     public void receivAndSentMensageServerSide() throws IOException {
         try {
-            //abri um socket
+            // opened a socket
             DatagramSocket serverSocket = new DatagramSocket(9987);
 
             System.out.println("server ligado");
-            // buffer que vou receber
+            // buffer to receive into
             byte[] receivedBuffer = new byte[1024];
-            // fiz o pacote
+            // built the packet
             DatagramPacket receivePacket = new DatagramPacket(receivedBuffer, receivedBuffer.length);
-            // vou receber o pacote
+            // receive the packet
 
             while (true) {
                 serverSocket.receive(receivePacket);
-                // converti o pacote recebido em string para poder ler
+                // converted the received packet into a string to read it
                 String messageReceived = new String(receivePacket.getData(), 0, receivePacket.getLength());
                 System.out.println(messageReceived);
                 break;
             }
-            //agora vou mandar uma resposta para o cliente
+            // now send a reply to the client
             String sendSessage = "Mensagem recebida, tenha um otimo dia";
-            //converti de string para bytes
+            // converted from string to bytes
             byte[] sendbuffer = sendSessage.getBytes();
-            //consegui as informações de quem me mandou mensagem
+            // got the sender's info
             InetAddress clientAddress = receivePacket.getAddress();
             int getPort = receivePacket.getPort();
-            //fiz o pacote
+            System.out.println("mensagem recebida de " + clientAddress.getHostAddress() + ":" + getPort);
+            // built the packet
             DatagramPacket sendPacket = new DatagramPacket(
                     sendbuffer,
                     sendbuffer.length,
                     clientAddress,getPort);
-            //vou enviar e receber o pacote
+            // send the packet
             serverSocket.send(sendPacket);
             serverSocket.close();
 

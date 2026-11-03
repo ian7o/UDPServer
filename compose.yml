@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    image: udpserver:local
+    container_name: udpserver
+    ports:
+      - "${UDP_PORT:-9987}:9987/udp"
+    restart: "no"
